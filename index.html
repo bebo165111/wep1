@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AdLinkFly – Shorten URLs and earn money</title>
+<meta name="description" content="Create short links, share them, and get paid for every visit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#0cb8f5; --blue-2:#0ac8fa; --ink:#2b3a4a; --muted:#6b7a8a;
+  --line:#e6edf3; --green:#b6e30b; --bg:#fff; --soft:#f5f9fc;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Lato,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+a{color:inherit;text-decoration:none}
+.container{width:min(1080px,92%);margin:0 auto}
+
+/* Navbar */
+.nav{position:absolute;inset:0 0 auto 0;z-index:5;padding:18px 0}
+.nav .container{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;font-weight:900;font-size:17px;letter-spacing:.08em}
+.brand-mark{width:48px;height:52px;background:#fff;display:grid;place-items:center;
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.menu{display:flex;align-items:center;gap:22px;list-style:none}
+.menu a{color:#fff;font-size:11px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;opacity:.95}
+.menu a:hover{opacity:.7}
+.nav-toggle{display:none;background:none;border:0;color:#fff;cursor:pointer}
+
+/* Hero */
+.hero{position:relative;color:#fff;text-align:center;padding:150px 0 190px;overflow:hidden;
+  background:linear-gradient(180deg,#0bb6f4 0%,#0cc6fa 100%)}
+.hero svg.net{position:absolute;inset:0;width:100%;height:100%;opacity:.35}
+.hero .container{position:relative;z-index:2}
+.lead{font-style:italic;font-size:18px}
+.title{font-size:clamp(38px,6vw,48px);font-weight:900;text-transform:uppercase;margin:12px 0 38px;line-height:1.1}
+.shorten{display:flex;align-items:center;max-width:418px;margin:0 auto;background:rgba(255,255,255,.35);
+  border-radius:12px;padding:0 6px 0 12px;height:38px}
+.shorten input{flex:1;background:none;border:0;outline:0;color:#fff;font:400 14px Lato,sans-serif;min-width:0}
+.shorten input::placeholder{color:#fff;opacity:.95}
+.shorten button{width:28px;height:28px;border-radius:50%;border:0;background:var(--green);color:#fff;
+  display:grid;place-items:center;cursor:pointer;transition:transform .15s}
+.shorten button:hover{transform:scale(1.1)}
+.shorten:focus-within{box-shadow:0 0 0 3px rgba(255,255,255,.55)}
+.result{margin-top:16px;font-size:14px;min-height:22px}
+.result a{font-weight:700;text-decoration:underline}
+.clouds{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:auto;display:block;z-index:3}
+
+/* Sections */
+section{padding:70px 0}
+.sec-title{text-align:center;margin-bottom:46px}
+.sec-title small{display:block;color:var(--blue);font-weight:700;font-size:14px}
+.sec-title h2{font-size:32px;font-weight:900}
+
+.steps{padding:20px 0 30px}
+.steps .row{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:center}
+.step .icon{width:84px;height:84px;margin:0 auto 14px;border-radius:50%;background:var(--soft);
+  display:grid;place-items:center;color:var(--blue)}
+.step h4{font-size:17px;font-weight:700}
+
+.features{background:var(--soft)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 28px}
+.feature{text-align:center;padding:0 8px}
+.feature .icon{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:#fff;
+  box-shadow:0 6px 18px rgba(12,184,245,.18);display:grid;place-items:center;color:var(--blue)}
+.feature h4{font-size:17px;font-weight:700;margin-bottom:6px}
+.feature p{color:var(--muted);font-size:14.5px}
+
+.testimonials .grid3{gap:22px}
+.quote{border:1px solid var(--line);border-radius:12px;padding:24px;background:#fff}
+.quote p{color:var(--muted);font-size:14.5px;margin-bottom:18px}
+.who{display:flex;align-items:center;gap:12px}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--blue);color:#fff;
+  display:grid;place-items:center;font-weight:900}
+.who b{display:block;line-height:1.2}
+.who span{font-size:13px;color:var(--muted)}
+
+.stats{background:linear-gradient(180deg,#0bb6f4,#0cc6fa);color:#fff}
+.stats .sec-title small{color:#e6f8ff}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:center}
+.stat b{display:block;font-size:44px;font-weight:900;line-height:1.1}
+.stat span{opacity:.9}
+
+.contact form{max-width:760px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700}
+.field.full{grid-column:1/-1}
+.field input,.field textarea{border:1px solid var(--line);border-radius:8px;padding:11px 12px;font:400 15px Lato,sans-serif;color:var(--ink);outline:0}
+.field input:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(12,184,245,.18)}
+.consent{grid-column:1/-1;font-size:13.5px;display:flex;gap:8px;align-items:flex-start}
+.btn{grid-column:1/-1;justify-self:center;background:var(--blue);color:#fff;border:0;border-radius:999px;
+  padding:13px 38px;font:900 15px Lato,sans-serif;cursor:pointer;transition:background .15s}
+.btn:hover{background:#0aa5dc}
+
+footer{background:#16212c;color:#c5d0da;padding:30px 0;font-size:14px}
+footer .container{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+footer ul{display:flex;gap:20px;list-style:none}
+footer a:hover{color:#fff}
+
+@media (max-width:860px){
+  .grid3,.steps .row,.stat-row{grid-template-columns:1fr}
+  .contact form{grid-template-columns:1fr}
+  .nav-toggle{display:block}
+  .menu{display:none;position:absolute;top:70px;left:4%;right:4%;flex-direction:column;gap:0;
+    background:rgba(8,150,205,.96);border-radius:12px;padding:10px 0}
+  .menu.open{display:flex}
+  .menu li{width:100%;text-align:center}
+  .menu a{display:block;padding:12px}
+  .hero{padding:130px 0 150px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+:focus-visible{outline:2px solid #0a8fc4;outline-offset:2px}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <div class="container">
+    <a class="brand" href="#top" aria-label="AdLinkFly home">
+      <span class="brand-mark">
+        <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="#2a62d9" stroke-width="2" stroke-linecap="round">
+          <circle cx="16" cy="16" r="5.5"/><circle cx="16" cy="4" r="2"/><circle cx="16" cy="28" r="2"/>
+          <circle cx="4" cy="16" r="2"/><circle cx="28" cy="16" r="2"/>
+          <path d="M16 6v4.5M16 21.5V26M6 16h4.5M21.5 16H26"/>
+        </svg>
+      </span>ADLINKFLY
+    </a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" onclick="toggleMenu(this)">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <ul class="menu" id="menu">
+      <li><a href="#top">Home</a></li>
+      <li><a href="#features">Advertising</a></li>
+      <li><a href="#stats">Publisher Rates</a></li>
+      <li><a href="#testimonials">Blog</a></li>
+      <li><a href="/login">Login</a></li>
+      <li><a href="/signup">Sign Up</a></li>
+      <li><a href="#" aria-label="Language">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
+      </a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <svg class="net" viewBox="0 0 1350 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true" stroke="#fff" stroke-width=".8" fill="#fff">
+    <g fill="none" opacity=".55">
+      <path d="M10 45L120 170 52 215 140 250 60 295 145 342 72 405"/>
+      <path d="M120 170L233 133 343 214 208 297 303 293 393 344 308 354"/>
+      <path d="M233 133L160 97 62 117M343 214L440 168 515 147 460 99 616 72"/>
+      <path d="M616 72L697 62 768 62 718 127 830 97 875 100 1010 177"/>
+      <path d="M718 127L600 224 540 298 435 330 393 344M600 224L652 330 733 320 908 228"/>
+      <path d="M908 228L1006 177 1139 95 1204 50 1289 98M1139 95L1180 160 1226 222 1297 274"/>
+      <path d="M908 228L935 282 1046 278 1115 257 1226 222M1046 278L1062 350 962 390 825 405"/>
+      <path d="M733 320L825 405 706 436 868 434M1062 350L1083 414 1233 396 1336 348"/>
+      <path d="M540 298L513 148 440 168M303 293L343 214M652 330L577 330 540 298"/>
+    </g>
+    <g opacity=".5">
+      <circle cx="10" cy="45" r="7"/><circle cx="120" cy="170" r="6"/><circle cx="233" cy="133" r="5"/>
+      <circle cx="343" cy="214" r="5"/><circle cx="208" cy="297" r="7"/><circle cx="143" cy="342" r="6"/>
+      <circle cx="616" cy="72" r="6"/><circle cx="697" cy="62" r="6"/><circle cx="768" cy="62" r="6"/>
+      <circle cx="718" cy="127" r="6"/><circle cx="1139" cy="95" r="6"/><circle cx="1204" cy="50" r="6"/>
+      <circle cx="908" cy="228" r="7"/><circle cx="1046" cy="278" r="6"/><circle cx="1289" cy="98" r="6"/>
+      <circle cx="733" cy="320" r="6"/><circle cx="393" cy="344" r="6"/><circle cx="1226" cy="222" r="6"/>
+      <circle cx="962" cy="390" r="6"/><circle cx="60" cy="295" r="6"/><circle cx="1062" cy="350" r="6"/>
+    </g>
+  </svg>
+
+  <div class="container">
+    <div class="lead">Shorten URLs and</div>
+    <h1 class="title">Earn money</h1>
+    <form class="shorten" id="shorten" action="/links/shorten" method="post">
+      <input type="url" name="url" id="url" placeholder="Your URL Here" required aria-label="Your URL">
+      <button type="submit" aria-label="Shorten">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </form>
+    <div class="result" id="result" aria-live="polite"></div>
+  </div>
+
+  <svg class="clouds" viewBox="0 0 1350 150" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#fff" d="M0 150V78c0-16 22-26 44-24 6-14 28-24 52-22 24 0 46 12 52 28 20-8 46-4 62 10 10 6 14 14 14 20 14-6 36-4 46 6 10-2 24 0 32 8 12-18 36-18 44-4 4-10 18-16 30-12 8-30 38-52 74-52 30 0 54 14 68 36 12-4 24-2 32 4 24-10 56-8 76 6 20 4 38 18 42 36 24-14 58-20 90-14 26 4 48 16 58 30 16-12 40-14 58-6 28-26 80-30 120-12 36 16 58 42 62 64 20-18 60-22 90-10 18 6 32 18 38 30 14-4 34-2 48 8 20-8 44-8 60 2 12-34 52-62 100-64 54-2 98 28 112 62 18-10 46-8 64 4 12-6 26-4 36 4 20-2 40 10 40 28v52z"/>
+  </svg>
+</header>
+
+<section class="steps" aria-label="How it works">
+  <div class="container row">
+    <div class="step"><div class="icon"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></div><h4>Create an account</h4></div>
+    <div class="step"><div class="icon"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></div><h4>Shorten your link</h4></div>
+    <div class="step"><div class="icon"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.600-1.500-3-1.500-1.700 0-3 .8-3 2s1.300 1.700 3 2 3 .8 3 2-1.300 2-3 2c-1.400 0-2.500-.5-3-1.500M12 6v2M12 16v2"/></svg></div><h4>Earn money</h4></div>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="container">
+    <div class="sec-title"><small>Earn extra money</small><h2>Why join us?</h2></div>
+    <div class="grid3">
+      <div class="feature"><div class="icon">★</div><h4>What is AdLinkFly?</h4><p>A free tool for creating short links. Manage and protect your links, and get paid while you do it.</p></div>
+      <div class="feature"><div class="icon">$</div><h4>How much do I earn?</h4><p>Create an account, create a link, and post it. You earn money for every visit.</p></div>
+      <div class="feature"><div class="icon">%</div><h4>20% referral bonus</h4><p>Refer friends and receive 20% of their earnings for life.</p></div>
+      <div class="feature"><div class="icon">⚙</div><h4>Admin panel</h4><p>Control every feature from one administration panel.</p></div>
+      <div class="feature"><div class="icon">▤</div><h4>Detailed stats</h4><p>Know your audience and see which strategies bring in the most income.</p></div>
+      <div class="feature"><div class="icon">✓</div><h4>Low minimum payout</h4><p>Earn only $5 before you get paid, via PayPal and other methods.</p></div>
+      <div class="feature"><div class="icon">↗</div><h4>High rates</h4><p>Get the most out of your traffic with always-improving rates.</p></div>
+      <div class="feature"><div class="icon">&lt;/&gt;</div><h4>API</h4><p>Shorten links faster with a simple API and build your own tools.</p></div>
+      <div class="feature"><div class="icon">?</div><h4>Support</h4><p>A dedicated team is ready to help with any question.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <div class="sec-title"><small>Testimonials</small><h2>What people say</h2></div>
+    <div class="grid3">
+      <figure class="quote"><p>Bug-free, works like a charm, and the support is simply awesome. Five out of five stars.</p><div class="who"><div class="avatar">K</div><div><b>Kalle</b><span>Germany</span></div></div></figure>
+      <figure class="quote"><p>The support is amazing. I asked for a custom feature and had it implemented within a day.</p><div class="who"><div class="avatar">S</div><div><b>Sam</b><span>United States</span></div></div></figure>
+      <figure class="quote"><p>A great, up-to-date script with excellent customer support whenever I needed help.</p><div class="who"><div class="avatar">B</div><div><b>Bux</b><span>Burkina Faso</span></div></div></figure>
+    </div>
+  </div>
+</section>
+
+<section class="stats" id="stats">
+  <div class="container">
+    <div class="sec-title"><small>Numbers speak for themselves</small><h2>Fast growing</h2></div>
+    <div class="stat-row">
+      <div class="stat"><b data-n="61652">0</b><span>Total clicks</span></div>
+      <div class="stat"><b data-n="2909">0</b><span>Total links</span></div>
+      <div class="stat"><b data-n="2">0</b><span>Registered users</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="sec-title"><small>Contact us</small><h2>Get in touch</h2></div>
+    <form action="/forms/contact" method="post">
+      <label class="field">Your name<input name="name" required></label>
+      <label class="field">Your email<input type="email" name="email" required></label>
+      <label class="field full">Subject<input name="subject" required></label>
+      <label class="field full">Message<textarea name="message" rows="5" required></textarea></label>
+      <label class="consent"><input type="checkbox" name="accept" required> I consent to having this website store my submitted information so they can respond to my inquiry.</label>
+      <button class="btn" type="submit">Send message</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <ul><li><a href="/pages/privacy">Privacy Policy</a></li><li><a href="/pages/terms">Terms of Use</a></li></ul>
+    <div>&copy; <span id="yr"></span> AdLinkFly</div>
+  </div>
+</footer>
+
+<script>
+function toggleMenu(b){
+  var m=document.getElementById('menu'),o=m.classList.toggle('open');
+  b.setAttribute('aria-expanded',o);
+}
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+// Count-up for stats
+(function(){
+  var els=document.querySelectorAll('[data-n]');
+  function run(el){
+    var end=+el.dataset.n,t0=null,d=1200;
+    function f(t){t0=t0||t;var p=Math.min((t-t0)/d,1);
+      el.textContent=Math.round(end*p).toLocaleString('en-US');
+      if(p<1)requestAnimationFrame(f)}
+    requestAnimationFrame(f);
+  }
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.textContent=(+e.dataset.n).toLocaleString('en-US')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){run(e.target);io.unobserve(e.target)}})},{threshold:.4});
+  els.forEach(function(e){io.observe(e)});
+})();
+
+// Shorten form: replace the fetch URL with your backend endpoint
+document.getElementById('shorten').addEventListener('submit',function(e){
+  e.preventDefault();
+  var out=document.getElementById('result'),url=document.getElementById('url').value.trim();
+  out.textContent='Shortening...';
+  fetch(this.action,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},
+    body:'url='+encodeURIComponent(url)})
+  .then(function(r){return r.json()})
+  .then(function(j){
+    if(j&&j.shortenedUrl){out.innerHTML='Your link: <a href="'+j.shortenedUrl+'" target="_blank" rel="noopener">'+j.shortenedUrl+'</a>'}
+    else{out.textContent=(j&&j.message)||'Could not shorten this link.'}
+  })
+  .catch(function(){out.textContent='Could not reach the server. Please try again.'});
+});
+</script>
+</body>
+</html>
